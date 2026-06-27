@@ -64,12 +64,10 @@ def list_contacts():
     return contacts
 
 def add_contact():
-    contacts = []
     contact = {}
     contact["name"] = valid_name()
     contact["phone"] = valid_phone()
     contact["email"] = valid_email()
-    contacts.append(contact)
 
     d = f'{contact["name"]} | {contact["phone"]} | {contact["email"]}'
     write_file(d)
@@ -99,7 +97,7 @@ def search_contact():
 
 def delete_contact():
     contacts = []
-    contact = {}
+
     contacts = list_contacts()
     len_cont = len(contacts)
 
@@ -124,7 +122,7 @@ def delete_contact():
 
 def edit_contact(): 
     contacts = []
-    contact = {}
+
     contacts = list_contacts()
 
     name1 = valid_name()
@@ -153,15 +151,15 @@ def edit_contact():
 
 def sort_contact():
     contacts = []
-    contact = {}
+
     contacts = list_contacts()
 
     contacts.sort(key = lambda x: x['name'])
  
-    for x in contacts:
-        x = f'x["name"] | x["phone"] | x["email"]'
+    for contact in contacts:
+        x = f'{contact["name"]} | {contact["phone"]} | {contact["email"]}'.strip('\n')
+        print(x)
 
-    print(contacts)
 
 print('1. Добавить контакт')
 print('2. Найти контакт')

@@ -7,13 +7,15 @@ def empty(n):
             n = input('Vvedite estse ras: ')
         else:
             return n
-            break
+
 
 def valid_name():
 
     name = empty(input('Vvedite imja: '))
     return name
-    break
+
+
+
 
 def valid_phone():
 
@@ -21,7 +23,7 @@ def valid_phone():
         phone = empty(input('vvedite telefon: '))
         if len(phone) == 13 and phone.startswith('+') and phone[1:].isdigit():
             return phone
-            break
+
 
 
 
@@ -62,12 +64,10 @@ def list_contacts():
     return contacts
 
 def add_contact():
-    contacts = []
     contact = {}
     contact["name"] = valid_name()
     contact["phone"] = valid_phone()
     contact["email"] = valid_email()
-    contacts.append(contact)
 
     d = f'{contact["name"]} | {contact["phone"]} | {contact["email"]}'
     write_file(d)
@@ -97,7 +97,7 @@ def search_contact():
 
 def delete_contact():
     contacts = []
-    contact = {}
+
     contacts = list_contacts()
     len_cont = len(contacts)
 
@@ -120,9 +120,9 @@ def delete_contact():
             print("❌ Контакт не найден.")
 
 
-def edit_contact():  #??????????????????
+def edit_contact(): 
     contacts = []
-    contact = {}
+
     contacts = list_contacts()
 
     name1 = valid_name()
@@ -151,11 +151,15 @@ def edit_contact():  #??????????????????
 
 def sort_contact():
     contacts = []
-    contact = {}
+
     contacts = list_contacts()
 
     contacts.sort(key = lambda x: x['name'])
-    print(contacts)
+ 
+    for contact in contacts:
+        x = f'{contact["name"]} | {contact["phone"]} | {contact["email"]}'.strip('\n')
+        print(x)
+
 
 print('1. Добавить контакт')
 print('2. Найти контакт')
